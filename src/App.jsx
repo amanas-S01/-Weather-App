@@ -1,4 +1,5 @@
 import './App.css'
+import { useState } from 'react'
 import WeatherState from './hooks/useWeather'
 import WeatherMap from './Component/weatherMap'
 import useLocation from './hooks/useLocation'
@@ -12,17 +13,23 @@ function App() {
     min: weatherData.daily.temperature_2m_min[i]
   }))
   const timezone = weatherData?.timezone
+  const zoneName = timezone?.split("/").pop().replaceAll("_", " ")
+  const [layer, setLayer] = useState("radar")
 
   return (
     <>
 
-
-      <div className='navBar'>
-        <h3>Metio At {timezone}</h3>
-        <h3><a href="#">Today</a></h3>
-        <h3><a href="#">Tomorrow</a></h3>
-        <h3><a href="#">Next 7 Days</a></h3>
-      </div>
+      <header className='header'>
+        <div className='navBar'>
+          <h3>Météo à {zoneName ?? "...."}</h3>
+          <h3><a href="#">Today</a></h3>
+          <h3><a href="#">Tomorrow</a></h3>
+          <h3><a href="#">Next 7 Days</a></h3>
+        </div>
+        <div className='cherchBar'>
+            <input type='text' value=""/>
+        </div>
+      </header>
       {days && (
         <div className='daysStatus'>
           <div className='currentDay day'
@@ -32,7 +39,7 @@ function App() {
             <p> ⬇ {days[0].min}°C</p>
           </div>
           <section className='dayContainer'>
-            {days.map((day,index) => {
+            {days.map((day, index) => {
               return (<div className="day" key={day.date}>
                 <h3>{days[index].name}</h3>
                 <p> ⬆ {days[index].max}°C</p>
@@ -42,7 +49,16 @@ function App() {
           </section>
         </div>)}
       <section className="geoMap">
-        <WeatherMap latitude={coord.latitude} longitude={coord.longitude}/> 
+        <div className='layerChoice'>
+          <select name="layer" value={layer} id="layer" onChange={((e) => { setLayer(e.target.value) })}>
+            <option value="radar">Radar</option>
+            <option value="temperature">Temperature</option>
+            <option value="wind-speed">Wind Speed</option>
+            <option value="cloud-cover">Cloude Speed</option>
+            <option value="humidity">Humidity</option>
+          </select>
+        </div>
+        <WeatherMap latitude={coord.latitude} longitude={coord.longitude} layer={layer} />
       </section>
     </>
   )
