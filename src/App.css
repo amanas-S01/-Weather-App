@@ -5,9 +5,29 @@
 
 }
 
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cherchBar {
+    margin-right: 30px;
+}
+
+.cherchInput {
+    border-radius: 10px;
+    width: 200px;
+    height: 20px;
+}
+
 h3>a {
     text-decoration: none;
     color: darkblue;
+}
+
+.headerDate {
+    color: rgb(20, 114, 196);
 }
 
 .daysStatus {
