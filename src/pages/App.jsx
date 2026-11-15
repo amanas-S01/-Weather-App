@@ -1,8 +1,10 @@
-import './App.css'
+import '../App.css'
 import { useState } from 'react'
-import useWeather from './hooks/useWeather'
-import WeatherMap from './Component/weatherMap'
-import useLocation from './hooks/useLocation'
+import useWeather from '../hooks/useWeather'
+import useLocation from '../hooks/useLocation'
+import WeatherMap from '../Component/weatherMap'
+import DayCard from '../Component/dayCard'
+import Header from '../Component/header'
 function App() {
   const { coord, error: locationError } = useLocation()
   const { weatherData, loading, error } = useWeather(coord.latitude, coord.longitude)
@@ -11,7 +13,9 @@ function App() {
     name: new Date(date + "T00:00").toLocaleDateString("en-US", { weekday: "long" }),
     max: weatherData.daily.temperature_2m_max[i],
     min: weatherData.daily.temperature_2m_min[i],
-    wind: weatherData?.daily?.wind_speed_10m_max[i]
+    wind: weatherData.daily.wind_speed_10m_max?.[i],
+    rain: weatherData.daily.precipitation_sum?.[i],
+    expectedRain: weatherData.daily.precipitation_probability_max?.[i],
   }))
   const timezone = weatherData?.timezone
   const zoneName = timezone?.split("/").pop().replaceAll("_", " ")
@@ -23,37 +27,24 @@ function App() {
   return (
     <>
 
-      <header className='header'>
-        <div className='navBar'>
-          <div>
-            <h3>Météo à {zoneName ?? "...."}</h3>
-            <h3 className='headerDate'>{currentDate} · {currentTime}</h3>
-          </div>
-          <h3><a href="#">Today</a></h3>
-          <h3><a href="#">Tomorrow</a></h3>
-          <h3><a href="#">Next 7 Days</a></h3>
-        </div>
-        <div className='cherchBar'>
-          <input type='text' className='cherchInput' />
-        </div>
-      </header>
+      <Header zoneName={zoneName} currentTime={currentTime} currentDate={currentDate} />
       {days && (
         <div className='daysStatus'>
-          <div className='currentDay day'
-            style={{ width: 250, height: 170 }}>
-            Today ({days[0].name})
-            <p> ⬆ {days[0].max}°C</p>
-            <p> ⬇ {days[0].min}°C</p>
-            <p>💨 {days[0].wind} Km/H</p>
-          </div>
+          <DayCard
+            day={days[0]}
+            index={0}
+            label={`today (${days[0].name})`}
+            className='currentDay'
+          />
           <section className='dayContainer'>
-            {days.slice(1).map((day, index) => {
-              return (<div className="day" key={day.date}>
-                <h3>{days[index].name}</h3>
-                <p> ⬆ {days[index].max}°C</p>
-                <p> ⬇ {days[index].min}°C</p>
-                <p>💨 {days[index].wind} Km/H</p>
-              </div>)
+            {days.slice(1).map((day, i) => {
+              return (
+                <DayCard
+                  key={day.date}
+                  day={day}
+                  index={i + 1}
+                />
+              )
             })}
           </section>
         </div>)}
