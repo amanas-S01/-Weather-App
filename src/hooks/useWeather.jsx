@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 
-export default function WeatherState(latitude , longitude) {
+export default function useWeather(latitude, longitude) {
     const [weatherData, setWeatherData] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const resp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitue}&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=7&timezone=auto`)
+                setLoading(true)
+                setError(null)
+                const resp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max,weather_code,precipitation_sum,precipitation_probability_max&forecast_days=8&timezone=auto`)
                 if (!resp.ok) {
                     throw new Error("data not downloaded")
                 }
@@ -15,14 +17,14 @@ export default function WeatherState(latitude , longitude) {
                 setWeatherData(data)
                 console.log(data)
             } catch (e) {
-                setError(e)
+                setError(e.message)
             } finally {
                 setLoading(false)
             }
 
         }
         fetchData()
-    },[])
+    }, [latitude, longitude])
     return { weatherData, loading, error }
 
 }
