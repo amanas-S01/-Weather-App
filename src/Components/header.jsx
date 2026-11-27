@@ -1,4 +1,4 @@
-import { NavLink,Link } from "react-router";
+import { NavLink } from "react-router";
 export default function Header({ zoneName, currentDate, currentTime, days }) {
   const today = days?.[0]
   const tomorrow = days?.[1]
@@ -13,7 +13,7 @@ export default function Header({ zoneName, currentDate, currentTime, days }) {
       </div>
       {today && <h3><NavLink to={`/day/${today.date}`} className="NavLink">Today</NavLink></h3>}
       {tomorrow && <h3> <NavLink to={`/day/${tomorrow.date}`} className="NavLink">Tomorrow</NavLink></h3>}
-      <h3><NavLink to='/' className="NavLink">Next 7 Days</NavLink></h3>
+      <h3><NavLink to='/Week' className="NavLink">Next 7 Days</NavLink></h3>
     </div >
     <div className='cherchBar'>
       <input type='text' className='cherchInput' />
