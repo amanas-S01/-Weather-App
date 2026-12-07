@@ -8,10 +8,10 @@ import { BrowserRouter, Routes, Route } from 'react-router'
 import './index.css'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter basename="/-Weather-App">
+    <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path='/' element={<App />} />
+          <Route index element={<App />} />
           <Route path='/day/:date' element={<DayDetail />} />
           <Route path="/week" element={<Week />} />
           <Route path='*' element={<p>Page not found</p>} />
