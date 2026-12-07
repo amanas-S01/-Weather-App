@@ -7,7 +7,7 @@ import WeatherMap from '../Components/WeatherMap'
 
 function App() {
 
-  const { days, coord } = useOutletContext()
+  const { days, coord,search } = useOutletContext()
   const [layer, setLayer] = useState("radar")
   return (
     <>

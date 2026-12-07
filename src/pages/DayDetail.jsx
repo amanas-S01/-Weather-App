@@ -11,7 +11,9 @@ export default function DayDetail() {
     if (!day) return <p>Day not found</p>
 
     return (
-        <><DayCard day={day} label={`${day.name} (${day.date})`} />
-            <Link to="/" >Retour</Link></>
+         <main className="dayPage">
+        <Link to={`/`} className="backLink">← Return</Link>
+        <DayCard day={day} className="currentDay" />
+    </main>
     )
 }
