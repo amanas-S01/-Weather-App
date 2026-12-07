@@ -8,7 +8,7 @@ import { BrowserRouter, Routes, Route } from 'react-router'
 import './index.css'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter basename="/-Weather-App">
+    <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
           <Route path='/' element={<App />} />
